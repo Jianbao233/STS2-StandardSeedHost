@@ -8,9 +8,12 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
+using MegaCrit.Sts2.Core.Multiplayer.Transport.ENet;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Runs;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Timeline.Epochs;
 
 namespace SeededStartVerify;
 
@@ -24,6 +27,8 @@ public static class EngineProbe
     private static int _checks, _displayMessages;
     private static double _started, _runAt, _screenAt, _editedAt;
     private static string? _beginSeed;
+    private static ushort _port;
+    private static string? _target;
     private const string InputSeed = " aoi20261122 ";
     private static string Expected => SeedHelper.CanonicalizeSeed(InputSeed);
 
@@ -35,6 +40,10 @@ public static class EngineProbe
         CommandLineHelper.TryGetValue("seedverify-mode", out string? mode);
         _out = output!;
         _mode = mode!;
+        if (!CommandLineHelper.TryGetValue("seedverify-port", out string? port) || !ushort.TryParse(port, out _port) || _port < 1024)
+            throw new ArgumentException("Expected a dedicated test port");
+        if (!CommandLineHelper.TryGetValue("seedverify-target", out _target))
+            throw new ArgumentException("Missing version target");
         _random = CommandLineHelper.HasArg("seedverify-random");
         _guestMod = CommandLineHelper.HasArg("seedverify-guest-mod");
         _tree = (SceneTree)Engine.GetMainLoop();
@@ -76,6 +85,25 @@ public static class EngineProbe
     private static void Tick()
     {
         if (Time.GetTicksMsec() / 1000.0 - _started > 150) throw new TimeoutException("engine probe timed out");
+        if (_mode is "Locked" or "Unlocked")
+        {
+            var stack = Walk(_tree.Root).OfType<NSubmenuStack>().FirstOrDefault();
+            if (stack == null || NGame.Instance?.MainMenu == null) return;
+            CheckProduct();
+            bool unlocked = _mode == "Unlocked";
+            Check(SaveManager.Instance.IsEpochRevealed<BlitzEpoch>() == unlocked, "native Blitz epoch");
+            Check(SaveManager.Instance.IsEpochRevealed<DreadEpoch>() == unlocked, "native Dread epoch");
+            foreach (var menu in new NSubmenu[] { stack.GetSubmenuType<NSingleplayerSubmenu>(), stack.GetSubmenuType<NMultiplayerHostSubmenu>() })
+            {
+                menu.OnSubmenuOpened();
+                NSubmenuButton blitz = menu.GetNode<NSubmenuButton>("%BlitzButton");
+                NSubmenuButton dread = menu.GetNode<NSubmenuButton>("%DreadButton");
+                Check(blitz.IsEnabled == unlocked, menu.Name + " respects Blitz unlock");
+                Check(dread.IsEnabled == unlocked && dread.Visible == unlocked, menu.Name + " respects Dread unlock");
+            }
+            Finish(true, "native menus " + _mode);
+            return;
+        }
         if (_beginSeed != null && RunManager.Instance.IsInProgress && NGame.Instance?.CurrentRunNode != null)
         {
             if (_runAt == 0) { _runAt = Time.GetTicksMsec() / 1000.0; return; }
@@ -117,8 +145,7 @@ public static class EngineProbe
 
         if (!_edited)
         {
-            bool loaded = AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "StandardSeedHost.Impl");
-            Check(loaded == (_role != "join" || _guestMod), "product assembly presence matches the test role");
+            CheckProduct();
             if (_role == "join")
             {
                 if (!File.Exists(Path.Combine(_out, "host-edited"))) return;
@@ -169,12 +196,21 @@ public static class EngineProbe
         }
     }
 
+    private static void CheckProduct()
+    {
+        var assembly = AppDomain.CurrentDomain.GetAssemblies().SingleOrDefault(a => a.GetName().Name == "StandardSeedHost.Impl");
+        Check((assembly != null) == (_role != "join" || _guestMod), "product assembly presence matches the test role");
+        if (assembly != null)
+            Check(System.Environment.GetEnvironmentVariable("AMS_LOADER_SELECTED_VERSION") == _target, "loader selected " + _target);
+    }
+
     private static void Write(string result, string detail)
     {
         Directory.CreateDirectory(_out);
         File.WriteAllText(Path.Combine(_out, _role + ".json"), JsonSerializer.Serialize(new
         {
             result, detail, role = _role, mode = _mode, checks = _checks,
+            target = System.Environment.GetEnvironmentVariable("AMS_LOADER_SELECTED_VERSION"),
             beginSeed = _beginSeed, displayMessages = _displayMessages,
             productLoaded = AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "StandardSeedHost.Impl")
         }));
@@ -198,5 +234,19 @@ public static class EngineProbe
     private static class DisplayObserver
     {
         static void Prefix() => _displayMessages++;
+    }
+
+    // Vanilla fastmp hardcodes the same port for every test. Change only the
+    // transport endpoint, never messages, lobby state, unlocks or RNG.
+    [HarmonyPatch(typeof(ENetHost), nameof(ENetHost.StartHost))]
+    private static class HostPort
+    {
+        static void Prefix(ref ushort port) => port = _port;
+    }
+
+    [HarmonyPatch(typeof(ENetClient), nameof(ENetClient.ConnectToHost))]
+    private static class ClientPort
+    {
+        static void Prefix(ref ushort port) => port = _port;
     }
 }

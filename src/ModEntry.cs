@@ -35,7 +35,7 @@ internal static class ModEntry
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll(typeof(ModEntry).Assembly);
             _initialized = true;
-            GD.Print($"{LogTag} v0.3.0 initialized. Seeded Start: host-local editing, vanilla begin-run synchronization.");
+            GD.Print($"{LogTag} v0.3.1 initialized. Seeded Start: host-local editing, vanilla begin-run synchronization.");
         }
         catch (Exception ex)
         {

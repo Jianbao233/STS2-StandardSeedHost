@@ -11,18 +11,15 @@
 
 ## 当前状态
 
-当前源码与本地包体为 **v0.3.0**，独立仓库为 [Jianbao233/STS2-StandardSeedHost](https://github.com/Jianbao233/STS2-StandardSeedHost)。
+当前源码与本地包体为 **v0.3.1**，独立仓库为 [Jianbao233/STS2-StandardSeedHost](https://github.com/Jianbao233/STS2-StandardSeedHost)。
 
-当前游戏验证对象：**public-beta v0.113.1 / Steam build 26660232 / commit d09d48e5**。
-本次安装的 `sts2.dll` SHA256：`62ECBE91093E1FA862DE4329AAC865209DCB297804CAF0F0520D92D8C0B4A9C3`。
+本轮验证使用 **v0.115.0 / Steam build 27301894 / commit 5b7e59a8**。游戏 DLL 的校验值和验证范围见 [VALIDATION.md](VALIDATION.md)。
 
-工坊条目 **3813586987** 已于 **2026-11-22** 成功更新至 **v0.3.0**，保持 **private（私有）**。
-本次包含新名称、封面、包体和英/简中文案；Steam 原生 API 回读两种语言的完整标题、说明均与提交内容一致。
-内容清单为 `8573083267159549684`，包体 58,989 B，封面 322,151 B。历史 v0.2.0 于 2026-10-05 私有上传。
+[工坊条目](https://steamcommunity.com/sharedfiles/filedetails/?id=3813586987) 的历史上传记录见验证文档。本文记录本地构建版本，当前订阅下发版本以工坊内容为准。
 
 ## 为什么仍需要这个功能
 
-v0.113.1 的普通标准、Blitz、Dread 选人界面都没有种子输入框，默认随机开局。
+v0.115.0 的普通标准、Blitz、Dread 选人界面都没有种子输入框，默认随机开局。
 这三种模式的 `StartRunLobby` 都保留了种子字段，开局使用同一套原生生成和下发流程，因此可以加入种子入口。
 
 Blitz 和 Dread 是独立游戏模式，不是固定每日种子挑战。原版自定义房在对应模式解锁后也能选择它们并设置种子；本 mod 的作用是为这些模式的普通新局提供直接输入入口。
@@ -52,16 +49,19 @@ StandardSeedHost/
 └── bin/
     ├── g0.107.1/StandardSeedHost.Impl.dll
     ├── g0.111.0/StandardSeedHost.Impl.dll
-    └── g0.113.1/StandardSeedHost.Impl.dll
+    ├── g0.113.0/StandardSeedHost.Impl.dll
+    ├── g0.113.1/StandardSeedHost.Impl.dll
+    ├── g0.114.0/StandardSeedHost.Impl.dll
+    └── g0.115.0/StandardSeedHost.Impl.dll
 ```
 
 启动器按实际游戏版本精确匹配，否则选择不高于它的最高实现。`min_game_version` 保持最低支持版本 `0.107.1`。
 版本分发目录用于选择实现；它本身不代表每个后续游戏版本都已经通过实机验收。
 
-编译依赖 .NET 9、Godot.NET.Sdk 4.5.1 和游戏 DLL；不依赖 RitsuLib。
+编译依赖 .NET 9、Godot.NET.Sdk 4.5.1、共享 ModVersionLoader 工程及游戏 DLL，不依赖 RitsuLib。验证脚本使用 PowerShell 7.4 或更新版本。
 
 ```powershell
-# 只构建并更新 staging，不部署、不操作工坊
+# 只构建并更新 staging。若 v0.113.1 的 SDK 另存，可通过 -Sdk1131Dir 指定其游戏 DLL 所在目录。
 .\build.ps1 -NoLocalDeploy
 
 # 构建并部署到本机游戏；游戏必须已退出
@@ -71,9 +71,9 @@ StandardSeedHost/
 .\build.ps1 -StageWorkshop
 ```
 
-旧版本实现使用 `tools/sts2_sdk_by_version/v0.107.1` 和 `v0.111.0+build24724944`。
-安装游戏不低于 v0.113.0 时，脚本另外直接针对其实际 DLL 构建一个精确版本目录；本轮为 `g0.113.1`。
-不要仅凭 `release_info.json` 判断同版本号重发后的二进制兼容性。
+构建使用 `-SdkRoot` 下的 `v0.107.1`、`v0.111.0+build24724944`、`v0.113.0+build26625880`、`v0.114.0+build26909018` 和 `v0.115.0+build27301894`。
+本机安装 v0.115.0 时直接校验和引用该安装目录中的游戏 DLL。每个实现独立重编译，避免增量构建复用另一目标的 DLL。
+本轮发行包另含 v0.113.1 build 26660232 的精确实现。复现六目录包时，将该版本 SDK 放入 `v0.113.1+build26660232` 或传入 `-Sdk1131Dir`。没有这份快照时，构建输出五个目录，v0.113.1 可回退至 `g0.113.0`。
 
 **当前 staging 真源为 `torelease/StandardSeedHost/`。** `torelease/` 根目录若有旧的扁平 v0.1.0 残留，不可用于部署或上传。
 `release/` 用于本地历史 ZIP；staging、发行包和构建缓存都不进入 Git。
@@ -86,26 +86,31 @@ StandardSeedHost/
 dotnet run -c Release --project tests/ManagedProbe -- <游戏DLL目录> <实现DLL绝对路径> [缺失依赖补充目录]
 ```
 
-游戏内验证使用独立的测试观察器，测试资料、设置、存档、临时文件和日志均隔离。它通过游戏原生 fastmp 创建真实 ENet 房间和握手，读取原生开局回调与实际 Run RNG。
+游戏内验证使用独立的测试观察器。脚本从 `-GameDir` 复制游戏文件到 `-OutDir` 下的新目录，隔离资料、设置、存档、临时文件和日志，运行结束清理游戏副本并保留证据。测试使用游戏原生 fastmp 与 ENet 握手，观察器将固定的测试端口改为 `-Port`，读取原生开局回调与实际 Run RNG。
 房主单装场景下客机**不加载 StandardSeedHost 实现**，仅加载独立测试观察器；观察器不安装产品补丁。
 
 ```powershell
-.\verify-in-game.ps1                  # 八个场景
+.\verify-in-game.ps1 -Port 34750      # 八个开局场景和两种解锁状态
 .\verify-in-game.ps1 -Case StandardHostOnly
 .\verify-in-game.ps1 -Case All -Capture # 三种单机模式另外保存真实渲染截图
 ```
 
 场景覆盖：三种模式房主单装指定种子、标准模式随机开局、标准模式双方安装、三种模式单机开局。
-脚本拒绝干扰已运行的游戏，只清理自己启动的进程与测试观察器。用户正常资料的启用状态不会被修改。
+额外检查原生单机和房主菜单在未解锁、已解锁进度下的按钮状态。脚本只清理自己启动的进程和测试副本，不改动游戏安装目录和日常资料。
 这是本机双进程 ENet 与开局验证，不等于远程 Steam 联机或完整对局验收。
 
-2026-11-22 的具体结果见 `VALIDATION.md`。
+历次结果见 [VALIDATION.md](VALIDATION.md)。
 
 ## 名称与封面
 
 显示名称：**种子开局 / Seeded Start**。
 新封面主图为 `art/cover-seeded-start.png`，工坊尺寸版本为 `art/image.png`（1024×1024，约 315 KiB）。
 使用内置 imagegen 制作，提示词保存在 `art/cover-prompt.txt`。旧封面母版留作历史参考。
+
+## v0.3.1 变更
+
+- 为 v0.115.0 增加独立实现，保留旧版本目录，补齐 v0.113.0 和 v0.114.0。
+- 沿用房主编辑、开局同步和原生解锁逻辑。新增未解锁、已解锁对照，检查启动器是否选择当前实现。
 
 ## v0.3.0 变更
 

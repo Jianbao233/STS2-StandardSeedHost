@@ -1,7 +1,7 @@
 {
   "id": "StandardSeedHost",
   "pck_name": "StandardSeedHost",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "name": "种子开局 / Seeded Start",
   "author": "@Bilibili我叫煎包",
   "description": "为标准、极速（Blitz）、恐惧（Dread）新局添加原生风格种子输入框。仅房主安装，开局通过原生消息同步最终种子。留空随机。\nChoose a seed for Standard, Blitz, and Dread runs. Host-only installation; the final seed is shared by the vanilla begin-run message. Empty means random.",

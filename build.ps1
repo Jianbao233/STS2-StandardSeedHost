@@ -3,6 +3,7 @@ param(
     [string]$GameDir    = "F:\Steam\steamapps\common\Slay the Spire 2",
     [string]$LoaderDir  = "D:\A-Developing\main\sts2\tools\ModVersionLoader",
     [string]$SdkRoot    = "D:\A-Developing\tools\sts2_sdk_by_version",
+    [string]$Sdk1131Dir,
     [switch]$NoLocalDeploy,
     [switch]$StageWorkshop
 )
@@ -22,7 +23,8 @@ $ModId       = "StandardSeedHost"
 #   └── bin/
 #       ├── g0.107.1/                  各游戏版本各自的实现
 #       │   └── <ModId>.Impl.dll
-#       └── g0.111.0/
+#       ├── g0.111.0/ ... g0.114.0/
+#       └── g0.115.0/
 #           └── <ModId>.Impl.dll
 #
 # 游戏只加载 <mod.path>/<manifest.id>.dll（ModManager.TryLoadMod），bin/ 下的实现
@@ -40,17 +42,36 @@ $ModId       = "StandardSeedHost"
 
 $Targets = @(
     @{ Compat = "v107"; Sdk = "v0.107.1";              VersionDir = "g0.107.1" },
-    @{ Compat = "v111"; Sdk = "v0.111.0+build24724944"; VersionDir = "g0.111.0" }
+    @{ Compat = "v111"; Sdk = "v0.111.0+build24724944"; VersionDir = "g0.111.0" },
+    @{ Compat = "v113"; Sdk = "v0.113.0+build26625880"; VersionDir = "g0.113.0" },
+    @{ Compat = "v114"; Sdk = "v0.114.0+build26909018"; VersionDir = "g0.114.0" },
+    @{ Compat = "v115"; Sdk = "v0.115.0+build27301894"; VersionDir = "g0.115.0" }
 )
 
-# Build an exact current-game implementation without changing shared SDK archives.
+# Never replace an earlier target with an unrelated installation. The 0.113.1
+# patch SDK was not part of the original archive; 0.113.0 is its tested floor.
 $installedInfo = Get-Content -LiteralPath (Join-Path $GameDir 'release_info.json') -Raw | ConvertFrom-Json
 $installedVersion = [version]([string]$installedInfo.version -replace '^v', '')
-if ($installedVersion -ge [version]'0.113.0') {
-    $Targets += @{ Compat = 'v113'; DataDir = (Join-Path $GameDir 'data_sts2_windows_x86_64'); VersionDir = "g$installedVersion" }
+if ($installedVersion -eq [version]'0.113.1') {
+    $Sdk1131Dir = Join-Path $GameDir 'data_sts2_windows_x86_64'
+} elseif (!$Sdk1131Dir -and (Test-Path (Join-Path $SdkRoot 'v0.113.1+build26660232\sts2.dll'))) {
+    $Sdk1131Dir = Join-Path $SdkRoot 'v0.113.1+build26660232'
+}
+if ($Sdk1131Dir) {
+    if ((Get-FileHash -LiteralPath (Join-Path $Sdk1131Dir 'sts2.dll')).Hash -ne '62ECBE91093E1FA862DE4329AAC865209DCB297804CAF0F0520D92D8C0B4A9C3') {
+        throw 'Expected v0.113.1 build 26660232. Check -Sdk1131Dir.'
+    }
+    $Targets += @{ Compat = 'v113'; DataDir = $Sdk1131Dir; VersionDir = 'g0.113.1' }
+}
+if ($installedVersion -eq [version]'0.115.0') {
+    $current = $Targets | Where-Object VersionDir -eq 'g0.115.0'
+    $current.DataDir = Join-Path $GameDir 'data_sts2_windows_x86_64'
+    if ((Get-FileHash -LiteralPath (Join-Path $current.DataDir 'sts2.dll')).Hash -ne '395DC11003EA6ABED934D9CE13CEC62C151715B30399A0D7805978A4E3BDBBF0') {
+        throw 'Unverified v0.115.0 reissue. Recheck the SDK and tests before packaging.'
+    }
 }
 
-# 启动器只依赖 [ModInitializer] 与 GodotSharp，不碰游戏内部 API，编译用最新安装快照。
+# 启动器只依赖 [ModInitializer] 与 GodotSharp，保留已验证的编译快照。
 $LoaderSdk = "v0.111.0+build24724944"
 
 # dotnet 可能不在当前会话 PATH 里（宿主子进程环境变量可能为空），补一个兜底。
@@ -100,7 +121,7 @@ foreach ($t in $Targets) {
     Write-Host "  [$($t.Compat)] -> $($t.VersionDir)  ($sdkDir)" -ForegroundColor DarkGray
     Push-Location $ProjectRoot
     try {
-        dotnet build -c $Config --nologo -v q `
+        dotnet build -c $Config --no-incremental --nologo -v q `
             /p:GameCompat=$($t.Compat) `
             /p:Sts2DataDir=$sdkDir
         if ($LASTEXITCODE -ne 0) { throw "build failed for $($t.Compat)" }
