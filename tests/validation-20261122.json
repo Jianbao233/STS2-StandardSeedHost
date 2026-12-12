@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-22",
+  "gameVersion": "0.113.1",
+  "steamBuild": 26660232,
+  "gameDllSha256": "62ECBE91093E1FA862DE4329AAC865209DCB297804CAF0F0520D92D8C0B4A9C3",
+  "modVersion": "0.3.0",
+  "managedAssertions": {
+    "v107": 18,
+    "v111": 18,
+    "v113": 48
+  },
+  "engineCases": [
+    {
+      "case": "StandardHostOnly",
+      "passed": true,
+      "roles": [
+        {
+          "role": "host",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        },
+        {
+          "role": "join",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": false
+        }
+      ]
+    },
+    {
+      "case": "BlitzHostOnly",
+      "passed": true,
+      "roles": [
+        {
+          "role": "host",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        },
+        {
+          "role": "join",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": false
+        }
+      ]
+    },
+    {
+      "case": "DreadHostOnly",
+      "passed": true,
+      "roles": [
+        {
+          "role": "host",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        },
+        {
+          "role": "join",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": false
+        }
+      ]
+    },
+    {
+      "case": "StandardRandom",
+      "passed": true,
+      "roles": [
+        {
+          "role": "host",
+          "seed": "YH1D5YG4AWM8",
+          "displayMessages": 0,
+          "productLoaded": true
+        },
+        {
+          "role": "join",
+          "seed": "YH1D5YG4AWM8",
+          "displayMessages": 0,
+          "productLoaded": false
+        }
+      ]
+    },
+    {
+      "case": "StandardBoth",
+      "passed": true,
+      "roles": [
+        {
+          "role": "host",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        },
+        {
+          "role": "join",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        }
+      ]
+    },
+    {
+      "case": "StandardSolo",
+      "passed": true,
+      "roles": [
+        {
+          "role": "single",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        }
+      ]
+    },
+    {
+      "case": "BlitzSolo",
+      "passed": true,
+      "roles": [
+        {
+          "role": "single",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        }
+      ]
+    },
+    {
+      "case": "DreadSolo",
+      "passed": true,
+      "roles": [
+        {
+          "role": "single",
+          "seed": "A0120261122",
+          "displayMessages": 0,
+          "productLoaded": true
+        }
+      ]
+    }
+  ],
+  "remoteSteamTested": false,
+  "fullRunTested": false,
+  "finalPackageFiles": [
+    {
+      "path": "mod_manifest.json",
+      "sha256": "3455D4C755EDB26239E72E352FCC6CD559211A7FE658D62FFB40864F048F5B63",
+      "bytes": 621
+    },
+    {
+      "path": "StandardSeedHost.dll",
+      "sha256": "C7EDD97AC2755C39583A101C485E3A3D971FA610ED495674FEFD1C036D51ADFE",
+      "bytes": 16896
+    },
+    {
+      "path": "bin/g0.107.1/StandardSeedHost.Impl.dll",
+      "sha256": "8B8A5296212C73417F3747E71CC88AF80DB5B87B42D3D4DDAA06CDCC93AB4C5D",
+      "bytes": 13824
+    },
+    {
+      "path": "bin/g0.111.0/StandardSeedHost.Impl.dll",
+      "sha256": "53578263C087E256946820D1575F9448F59361338CF4BCCBAF5C8C87C41F0DAA",
+      "bytes": 13824
+    },
+    {
+      "path": "bin/g0.113.1/StandardSeedHost.Impl.dll",
+      "sha256": "3ABC8FD691DFF7909D9D2959AA25A3FDAFA6D9AE9680A7646589BD99E701777E",
+      "bytes": 13824
+    }
+  ],
+  "renderedSoloEvidence": [
+    "20261122-015948/StandardSolo",
+    "20261122-020015/BlitzSolo",
+    "20261122-020043/DreadSolo"
+  ],
+  "finalPackageHostOnlyEvidence": "20261122-020300/StandardHostOnly",
+  "workshopUpload": {
+    "date": "2026-11-22",
+    "itemId": "3813586987",
+    "contentManifestId": "8573083267159549684",
+    "visibility": "private",
+    "uploaderExitCode": 0,
+    "contentBytes": 58989,
+    "previewBytes": 322151,
+    "englishTitleAndDescriptionMatched": true,
+    "schineseTitleAndDescriptionMatched": true,
+    "steamLogResult": "OK",
+    "proxyRestored": true
+  }
+}

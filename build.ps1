@@ -43,6 +43,13 @@ $Targets = @(
     @{ Compat = "v111"; Sdk = "v0.111.0+build24724944"; VersionDir = "g0.111.0" }
 )
 
+# Build an exact current-game implementation without changing shared SDK archives.
+$installedInfo = Get-Content -LiteralPath (Join-Path $GameDir 'release_info.json') -Raw | ConvertFrom-Json
+$installedVersion = [version]([string]$installedInfo.version -replace '^v', '')
+if ($installedVersion -ge [version]'0.113.0') {
+    $Targets += @{ Compat = 'v113'; DataDir = (Join-Path $GameDir 'data_sts2_windows_x86_64'); VersionDir = "g$installedVersion" }
+}
+
 # 启动器只依赖 [ModInitializer] 与 GodotSharp，不碰游戏内部 API，编译用最新安装快照。
 $LoaderSdk = "v0.111.0+build24724944"
 
@@ -75,19 +82,22 @@ Write-Host "min_game_version: $minGameVersion  (最低支持版本)" -Foreground
 
 # --- 2. 组装目录 -------------------------------------------------------------
 $stageRoot = Join-Path $ProjectRoot "build\mods\$ModId"
-if (Test-Path $stageRoot) { Remove-Item $stageRoot -Recurse -Force }
+if (Test-Path $stageRoot) {
+    if ([IO.Path]::GetFullPath($stageRoot) -ne [IO.Path]::GetFullPath((Join-Path $ProjectRoot 'build\mods\StandardSeedHost'))) { throw 'Unexpected staging path' }
+    Remove-Item -LiteralPath $stageRoot -Recurse -Force
+}
 New-Item -ItemType Directory -Force -Path $stageRoot | Out-Null
 
 # --- 3. 逐个编译实现 ---------------------------------------------------------
 Write-Host "[1/4] Building implementations..." -ForegroundColor Yellow
 $built = @()
 foreach ($t in $Targets) {
-    $sdkDir = Join-Path $SdkRoot $t.Sdk
+    $sdkDir = if ($t.DataDir) { $t.DataDir } else { Join-Path $SdkRoot $t.Sdk }
     if (-not (Test-Path "$sdkDir\sts2.dll")) {
         throw "SDK not found for $($t.Compat): $sdkDir\sts2.dll（该版本游戏 SDK 尚未存档）"
     }
 
-    Write-Host "  [$($t.Compat)] -> $($t.VersionDir)  (SDK $($t.Sdk))" -ForegroundColor DarkGray
+    Write-Host "  [$($t.Compat)] -> $($t.VersionDir)  ($sdkDir)" -ForegroundColor DarkGray
     Push-Location $ProjectRoot
     try {
         dotnet build -c $Config --nologo -v q `
@@ -160,7 +170,10 @@ if (-not $NoLocalDeploy) {
         exit 1
     }
 
-    if (Test-Path $target) { Remove-Item $target -Recurse -Force }
+    if (Test-Path $target) {
+        if ([IO.Path]::GetFullPath($target) -ne [IO.Path]::GetFullPath((Join-Path $GameDir 'mods\StandardSeedHost'))) { throw 'Unexpected deployment path' }
+        Remove-Item -LiteralPath $target -Recurse -Force
+    }
     New-Item -ItemType Directory -Force -Path $target | Out-Null
     Copy-Item "$stageRoot\*" $target -Recurse -Force
     Write-Host "  OK  deployed to $target" -ForegroundColor Green
@@ -168,7 +181,10 @@ if (-not $NoLocalDeploy) {
 
 # --- 8. 同步 torelease 快照 + 工坊 workspace ---------------------------------
 $toRelease = Join-Path $ProjectRoot "torelease\$ModId"
-if (Test-Path $toRelease) { Remove-Item $toRelease -Recurse -Force }
+if (Test-Path $toRelease) {
+    if ([IO.Path]::GetFullPath($toRelease) -ne [IO.Path]::GetFullPath((Join-Path $ProjectRoot 'torelease\StandardSeedHost'))) { throw 'Unexpected release path' }
+    Remove-Item -LiteralPath $toRelease -Recurse -Force
+}
 New-Item -ItemType Directory -Force -Path $toRelease | Out-Null
 Copy-Item "$stageRoot\*" $toRelease -Recurse -Force
 Write-Host "  OK  snapshot -> $toRelease" -ForegroundColor Green
@@ -179,7 +195,10 @@ if ($StageWorkshop) {
     if (-not (Test-Path (Split-Path $wsContent -Parent))) {
         throw "workshop workspace not found: $(Split-Path $wsContent -Parent)"
     }
-    if (Test-Path $wsContent) { Remove-Item $wsContent -Recurse -Force }
+    if (Test-Path $wsContent) {
+        if ([IO.Path]::GetFullPath($wsContent) -ne [IO.Path]::GetFullPath((Join-Path (Split-Path $ProjectRoot -Parent) '_workshop_workspaces\StandardSeedHost\content'))) { throw 'Unexpected workshop path' }
+        Remove-Item -LiteralPath $wsContent -Recurse -Force
+    }
     New-Item -ItemType Directory -Force -Path $wsContent | Out-Null
     Copy-Item "$stageRoot\*" $wsContent -Recurse -Force
     Write-Host "  OK  $wsContent" -ForegroundColor Green

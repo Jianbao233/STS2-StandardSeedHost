@@ -16,9 +16,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>0.2.0</Version>
-    <FileVersion>0.2.0</FileVersion>
-    <AssemblyVersion>0.2.0</AssemblyVersion>
+    <Version>0.3.0</Version>
+    <FileVersion>0.3.0</FileVersion>
+    <AssemblyVersion>0.3.0</AssemblyVersion>
     <!-- 版本分发机制下游戏只应加载启动器，故不再直接部署到 mods/ -->
     <CopyToGameMods Condition="'$(CopyToGameMods)' == ''">false</CopyToGameMods>
   </PropertyGroup>
@@ -28,18 +28,19 @@
     ==========
     同一个工程按 GameCompat 编译出不同游戏版本可用的实现：
 
-      src/                    共享代码（补丁与种子 UI，两个版本源码一致）
+      src/                    共享代码（可选模式界面按运行时发现）
       src/versions/v107/      游戏 v0.107.x 实现入口
       src/versions/v111/      游戏 v0.111.0 实现入口
+      src/versions/v113/      当前 v0.113.x 实现入口
 
-    之所以必须分两份编译而不是一份通用：实现 DLL 静态引用了 sts2.dll，
-    必须针对各版本各自的 sts2.dll 编译，运行时才能绑定到当前加载的游戏装配件。
+    实现 DLL 静态引用 sts2.dll，按目标 SDK 分别构建和验证；
+    编译通过与启动器成功选择实现，不能代替游戏内验收。
 
     用法：
-      dotnet build /p:GameCompat=v111 /p:Sts2DataDir=<该版本 SDK 目录>
+      dotnet build /p:GameCompat=v113 /p:Sts2DataDir=<该版本 SDK 目录>
   -->
   <PropertyGroup>
-    <GameCompat Condition="'$(GameCompat)' == ''">v111</GameCompat>
+    <GameCompat Condition="'$(GameCompat)' == ''">v113</GameCompat>
     <Sts2DataDir Condition="'$(Sts2DataDir)' == ''">F:\Steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</Sts2DataDir>
     <VersionSourceDir>$(MSBuildProjectDirectory)\src\versions\$(GameCompat)</VersionSourceDir>
   </PropertyGroup>
@@ -47,6 +48,7 @@
   <ItemGroup>
     <!-- 共享代码；版本目录单独引入 -->
     <Compile Remove="src\versions\**\*.cs" />
+    <Compile Remove="tests\**\*.cs" />
     <Compile Include="$(VersionSourceDir)\**\*.cs" />
   </ItemGroup>
 

@@ -1,0 +1,425 @@
+{
+  "ancient_stats": [],
+  "architect_damage": 0,
+  "card_stats": [],
+  "character_stats": [
+    {
+      "total_wins": 10,
+      "total_losses": 10,
+      "preferred_ascension": 0,
+      "max_ascension": 10,
+      "id": "CHARACTER.IRONCLAD"
+    },
+    {
+      "total_wins": 10,
+      "total_losses": 10,
+      "preferred_ascension": 0,
+      "max_ascension": 10,
+      "id": "CHARACTER.SILENT"
+    },
+    {
+      "total_wins": 10,
+      "total_losses": 10,
+      "preferred_ascension": 0,
+      "max_ascension": 10,
+      "id": "CHARACTER.REGENT"
+    },
+    {
+      "total_wins": 10,
+      "total_losses": 10,
+      "preferred_ascension": 0,
+      "max_ascension": 10,
+      "id": "CHARACTER.NECROBINDER"
+    },
+    {
+      "total_wins": 10,
+      "total_losses": 10,
+      "preferred_ascension": 0,
+      "max_ascension": 10,
+      "id": "CHARACTER.DEFECT"
+    },
+    {
+      "total_wins": 10,
+      "total_losses": 10,
+      "preferred_ascension": 0,
+      "max_ascension": 10,
+      "id": "CHARACTER.FOOL"
+    }
+  ],
+  "current_multiplayer_dread_starting_character_for_rotation": "NONE.NONE",
+  "current_score": 0,
+  "current_singleplayer_dread_starting_character_for_rotation": "NONE.NONE",
+  "discovered_acts": [],
+  "discovered_cards": [
+    "CARD.STRIKE_IRONCLAD",
+    "CARD.DEFEND_IRONCLAD",
+    "CARD.BASH"
+  ],
+  "discovered_events": [],
+  "discovered_potions": [],
+  "discovered_relics": [
+    "RELIC.BURNING_BLOOD"
+  ],
+  "enable_ftues": false,
+  "encounter_stats": [],
+  "enemy_stats": [],
+  "epochs": [
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "ACT2_B_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "ACT3_B_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "BLITZ_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "COLORLESS1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "COLORLESS2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "COLORLESS3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "COLORLESS4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "COLORLESS5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "CUSTOM_AND_SEEDS_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DAILY_RUN_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DARV_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DEFECT1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DEFECT2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DEFECT3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DEFECT4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DEFECT5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DEFECT6_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DEFECT7_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "DREAD_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "EVENT1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "EVENT2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "EVENT3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "FOOL1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "FOOL2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "FOOL3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "FOOL4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "FOOL5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "FOOL6_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "FOOL7_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "IRONCLAD2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "IRONCLAD3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "IRONCLAD4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "IRONCLAD5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "IRONCLAD6_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "IRONCLAD7_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NECROBINDER1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NECROBINDER2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NECROBINDER3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NECROBINDER4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NECROBINDER5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NECROBINDER6_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NECROBINDER7_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "NEOW_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "OROBAS_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "POTION1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "POTION2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "REGENT1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "REGENT2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "REGENT3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "REGENT4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "REGENT5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "REGENT6_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "REGENT7_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "RELIC1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "RELIC2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "RELIC3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "RELIC4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "RELIC5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "SILENT1_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "SILENT2_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "SILENT3_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "SILENT4_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "SILENT5_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "SILENT6_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "SILENT7_EPOCH"
+    },
+    {
+      "obtain_date": 1,
+      "state": 5,
+      "id": "UNDERDOCKS_EPOCH"
+    }
+  ],
+  "floors_climbed": 0,
+  "ftue_completed": [
+    "blitz_disclaimer",
+    "dread_disclaimer"
+  ],
+  "max_blitz_ascension": 0,
+  "max_multiplayer_ascension": 0,
+  "pending_character_unlock": "NONE.NONE",
+  "pending_multiplayer_dread_win_streak_result": null,
+  "pending_singleplayer_dread_win_streak_result": null,
+  "preferred_blitz_ascension": 0,
+  "preferred_blitz_character": "NONE.NONE",
+  "preferred_dread_character": "NONE.NONE",
+  "preferred_dread_rotating_tickbox_on_multiplayer": false,
+  "preferred_dread_rotating_tickbox_on_singleplayer": false,
+  "preferred_multiplayer_ascension": 0,
+  "preferred_multiplayer_blitz_character": "NONE.NONE",
+  "preferred_multiplayer_dread_character": "NONE.NONE",
+  "preferred_multiplayer_standard_character": "NONE.NONE",
+  "preferred_standard_character": "NONE.NONE",
+  "schema_version": 24,
+  "test_subject_kills": 0,
+  "total_playtime": 0,
+  "total_unlocks": 0,
+  "unique_id": "SEEDVERIFY",
+  "unlocked_achievements": [],
+  "wongo_points": 0
+}

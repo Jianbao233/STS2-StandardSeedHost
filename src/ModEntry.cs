@@ -6,7 +6,7 @@ namespace StandardSeedHost;
 
 /// <summary>
 /// 实现侧公共入口逻辑。版本目录下的 <c>ModuleInit</c> 只负责声明自己是哪一份实现，
-/// 真正的工作都在这里，两个版本共用同一份代码。
+/// 真正的工作都在这里，各版本共用同一份代码。
 ///
 /// 版本分发机制下，游戏加载的是根目录的 <c>StandardSeedHost.dll</c>
 /// （ModVersionLoader 启动器），启动器按当前游戏版本挑中本实现 DLL 后，
@@ -26,7 +26,6 @@ internal static class ModEntry
     internal static void Initialize(string compat)
     {
         if (_initialized) return;
-        _initialized = true;
 
         try
         {
@@ -35,7 +34,8 @@ internal static class ModEntry
 
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll(typeof(ModEntry).Assembly);
-            GD.Print($"{LogTag} Harmony patches applied. Standard room seed input enabled.");
+            _initialized = true;
+            GD.Print($"{LogTag} v0.3.0 initialized. Seeded Start: host-local editing, vanilla begin-run synchronization.");
         }
         catch (Exception ex)
         {
